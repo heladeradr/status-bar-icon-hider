@@ -16,17 +16,15 @@ The stuff about **Module status** is for troubleshooting and stuff
 
 ## Compatibility
 
-This was developed against my Pixel 8 (shiba) running Android 17, build `CP4A.261205.008.B2` (Dec 2026 patch). I asked Claude to make sure this won't break on future Android verisons. Supposedly, that's done. But Claudel likes to lie like that so ¯\_(ツ)_/¯. It does work on my device tho. 
+This was developed against my Pixel 8 (shiba) running Android 17, build `CP4A.261205.008.B2` (Dec 2026 patch). It should work on most AOSP-based ROMs. It is unlikely to work on deeper customization layers like OneUI or OxygenOS. If your device isn't compatible, nothing should happen. Device reports are welcome on the Issue tab (please include your build fingerprint and screenshots).
 
-Claude did leave a useful artifact for checking compatibility. `tools/check_build.py` checks whether a given SystemUI/Settings APK still contains everything the module hooks:
+Android 16 and lower devices should stick to the old `icon_blacklist` method.
+
+Claude did leave a useful tool for checking compatibility. `tools/check_build.py` checks whether a given SystemUI/Settings APK still contains everything the module hooks:
 
 ```
 python tools\check_build.py SystemUIGoogle.apk SettingsGoogle.apk
 ```
-
-Prints which required classes/methods are present and whether the module is expected to work.
-
-The module is also supposed to not crash your system if something does go wrong (so, icons simply stay visible). So it SHOULD be pretty reliable.
 
 ## Can I use LSPatch?
 

@@ -1,4 +1,4 @@
-package dev.dante.statusiconhider;
+package com.heladeradragon.hdsstatusbariconhider;
 
 public class CalcWrapperTest {
     public interface Function0 { Object invoke(); }

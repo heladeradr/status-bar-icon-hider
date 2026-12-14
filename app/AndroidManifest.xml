@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="dev.dante.statusiconhider"
-    android:versionCode="5"
-    android:versionName="2.3">
+    package="com.heladeradragon.hdsstatusbariconhider"
+    android:versionCode="6"
+    android:versionName="2.4">
     <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36" />
     <application android:label="HD's Status Bar Icon Hider" android:hasCode="true">
         <meta-data android:name="xposedmodule" android:value="true" />

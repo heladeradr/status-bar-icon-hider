@@ -18,9 +18,9 @@ New-Item -ItemType Directory -Force -Path "$tmp\compiled","$tmp\classes","$tmp\d
 
 if (-not (Test-Path $api)) { throw 'libs\api-82.jar missing (Xposed API 82 compile-time jar, see libs\NOTICE.md)' }
 Write-Host "[1] unit tests (pure logic, desktop JVM)"
-& javac --release 11 -Xlint:-options -d "$tmp\testclasses" app\src\dev\dante\statusiconhider\IconFilter.java app\src\dev\dante\statusiconhider\CalcWrapper.java app\test\dev\dante\statusiconhider\IconFilterTest.java app\test\dev\dante\statusiconhider\CalcWrapperTest.java ; if ($LASTEXITCODE) { throw "javac tests" }
-& java -cp "$tmp\testclasses" dev.dante.statusiconhider.IconFilterTest ; if ($LASTEXITCODE) { throw "unit tests failed (IconFilter)" }
-& java -cp "$tmp\testclasses" dev.dante.statusiconhider.CalcWrapperTest ; if ($LASTEXITCODE) { throw "unit tests failed (CalcWrapper)" }
+& javac --release 11 -Xlint:-options -d "$tmp\testclasses" app\src\com\heladeradragon\hdsstatusbariconhider\IconFilter.java app\src\com\heladeradragon\hdsstatusbariconhider\CalcWrapper.java app\test\com\heladeradragon\hdsstatusbariconhider\IconFilterTest.java app\test\com\heladeradragon\hdsstatusbariconhider\CalcWrapperTest.java ; if ($LASTEXITCODE) { throw "javac tests" }
+& java -cp "$tmp\testclasses" com.heladeradragon.hdsstatusbariconhider.IconFilterTest ; if ($LASTEXITCODE) { throw "unit tests failed (IconFilter)" }
+& java -cp "$tmp\testclasses" com.heladeradragon.hdsstatusbariconhider.CalcWrapperTest ; if ($LASTEXITCODE) { throw "unit tests failed (CalcWrapper)" }
 Write-Host "[2] aapt2 compile + link"
 & "$bt\aapt2.exe" compile --dir app\res -o "$tmp\compiled" ; if ($LASTEXITCODE) { throw "aapt2 compile" }
 $flats = @(Get-ChildItem "$tmp\compiled" -Filter *.flat | ForEach-Object { $_.FullName })

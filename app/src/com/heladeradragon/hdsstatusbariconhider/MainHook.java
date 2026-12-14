@@ -1,4 +1,4 @@
-package dev.dante.statusiconhider;
+package com.heladeradragon.hdsstatusbariconhider;
 
 import android.app.Application;
 import android.content.ContentResolver;
@@ -43,7 +43,7 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
  */
 public class MainHook implements IXposedHookLoadPackage {
 
-    static final String VERSION = "2.3";
+    static final String VERSION = "2.4";
     static final String TAG = "StatusIconHider: ";
     static final String KEY = "xposed_hidden_status_icons";
     static final String STATUS_KEY = "xposed_hidden_status_icons_status";

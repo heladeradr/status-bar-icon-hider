@@ -1,4 +1,4 @@
-package dev.dante.statusiconhider;
+package com.heladeradragon.hdsstatusbariconhider;
 
 import java.util.*;
 

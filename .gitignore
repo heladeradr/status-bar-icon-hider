@@ -1,0 +1,10 @@
+# build output
+out/
+*.idsig
+# signing keys: NEVER commit
+keystore/
+*.keystore
+*.jks
+# firmware / decompiled sources used for analysis
+/firmware/
+/src/

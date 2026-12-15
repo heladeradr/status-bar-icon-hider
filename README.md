@@ -52,7 +52,6 @@ This runs the unit tests, builds, signs, and writes `out\HDs-Status-Bar-Icon-Hid
 app/            module sources (MainHook = Xposed glue, IconFilter + CalcWrapper = pure logic + tests)
 tools/          check_build.py
 docs/           ANALYSIS.md
-releases/       prebuilt APK (latest only; older ones are in git history)
 build.ps1       Gradle-free build
 ```
 
